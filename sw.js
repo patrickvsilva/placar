@@ -19,7 +19,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      // Só caches do placar: o Cache Storage é compartilhado com os outros sites em patrickvsilva.github.io.
+      Promise.all(keys.filter((k) => k.startsWith('placar-') && k !== CACHE).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
