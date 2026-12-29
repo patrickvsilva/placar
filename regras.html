@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
-  <title>Contagem do beach tennis · Placar</title>
+  <title>Como funciona a contagem · Placar</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png">
   <style>
@@ -23,7 +23,8 @@
     a { color: #64b5ff; }
     .back { display: inline-block; padding: 0.5rem 0; }
     h1 { margin: 1rem 0 0.5rem; font-size: 1.9rem; line-height: 1.15; text-wrap: balance; }
-    h2 { margin: 2.5rem 0 0.5rem; font-size: 1.35rem; }
+    h2 { margin: 3rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid #3a3a3c; font-size: 1.6rem; }
+    h3 { margin: 2rem 0 0.5rem; font-size: 1.25rem; }
     p + p, p + ul, ul + p { margin-top: 0.75rem; }
     ul { padding-left: 1.25rem; }
     li + li { margin-top: 0.35rem; }
@@ -61,16 +62,26 @@
 <body>
   <main>
     <a class="back" href="./">← Voltar ao placar</a>
-    <h1>Como funciona a contagem do beach tennis</h1>
-    <p>Pontos formam games, games formam sets e sets decidem o jogo. Você só marca quem fez cada ponto; o placar fecha o resto sozinho.</p>
+    <h1>Como funciona a contagem</h1>
+    <p>Você só marca quem fez cada ponto; o placar fecha o resto sozinho.</p>
+    <p><a href="#beach">Beach tennis</a> · <a href="#volei">Vôlei</a> · <a href="#resultados">Times e resultados</a></p>
 
-    <h2>Game</h2>
+    <h2 id="beach">Beach tennis</h2>
+    <p>Game e set são coisas diferentes, e é fácil confundir:</p>
+    <ul>
+      <li><strong>Ponto:</strong> 15, 30, 40.</li>
+      <li><strong>Game:</strong> quem passa do 40 ganha 1 game.</li>
+      <li><strong>Set:</strong> quem chega a 6 games ganha 1 set.</li>
+      <li><strong>Jogo:</strong> ganha quem vencer os sets combinados. No jogo curto, de 4 games, não há sets.</li>
+    </ul>
+
+    <h3>Game</h3>
     <ol class="points" aria-label="Sequência de pontos de um game">
       <li>0</li><li>15</li><li>30</li><li>40</li><li>Game</li>
     </ol>
     <p>Não há vantagem. Em 40 a 40, o próximo ponto decide o game, e a tela mostra “Ponto decisivo”.</p>
 
-    <h2>Set</h2>
+    <h3>Set</h3>
     <p>Ganha o set quem chegar a 6 games com 2 de diferença.</p>
     <div class="table">
       <table>
@@ -84,33 +95,33 @@
       </table>
     </div>
 
-    <h2>Tie-break</h2>
+    <h3>Tie-break</h3>
     <p>Os pontos são contados de 1 em 1. Ganha quem chegar a 7 com 2 de diferença: 7 a 5 encerra, 7 a 6 continua até 8 a 6, 9 a 7 e assim por diante.</p>
-    <p>O <strong>super tie-break</strong> é igual, mas vai até 10. Ele pode ser usado no lugar do set de desempate.</p>
+    <p>O <strong>super tie-break</strong> é igual, mas vai até 10. Ele pode ser usado no lugar do último game ou set, para desempatar.</p>
 
-    <h2>Formatos de jogo</h2>
+    <h3>Formatos de jogo</h3>
     <p>Escolha o formato em Configurar.</p>
     <div class="table">
       <table>
         <thead><tr><th scope="col">Formato</th><th scope="col">Quem vence</th><th scope="col">Desempate</th></tr></thead>
         <tbody>
+          <tr><th scope="row">4 games</th><td>Quem ganhar 3 games</td><td>Em 2 a 2, vocês escolhem</td></tr>
           <tr><th scope="row">1 set</th><td>Quem ganhar o set</td><td>Não há</td></tr>
           <tr><th scope="row">3 sets</th><td>Quem ganhar 2 sets</td><td>Em 1 a 1, vocês escolhem</td></tr>
-          <tr><th scope="row">4 sets</th><td>Quem ganhar 3 sets</td><td>Em 2 a 2, vocês escolhem</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>Quando os sets empatam, o placar pergunta como será o desempate: <strong>super tie-break</strong>, até 10 pontos, ou <strong>set normal</strong>, até 6 games. Para trocar a escolha antes do primeiro ponto do desempate, arraste para baixo.</p>
+    <p>No empate, o placar pergunta como será o desempate: <strong>super tie-break</strong>, até 10 pontos, ou mais um <strong>game</strong> (no jogo de 4 games) ou <strong>set</strong> (no de 3 sets) normal. Para trocar a escolha antes do primeiro ponto do desempate, arraste para baixo.</p>
 
-    <h2>Saque</h2>
+    <h3>Saque</h3>
     <ul>
       <li>O time que saca muda a cada game. A bolinha ao lado do nome mostra de quem é a vez.</li>
       <li>No tie-break e no super tie-break, quem começa saca 1 ponto. Depois, cada time saca 2 seguidos.</li>
       <li>Depois de um tie-break, começa sacando o time que recebeu o primeiro ponto dele.</li>
     </ul>
 
-    <h2>Como ler o placar</h2>
+    <h3>Como ler o placar</h3>
     <div class="example" role="img" aria-label="Exemplo: o Time A ganhou o primeiro set por 6 a 4, perde o segundo por 2 a 3 e está com 30 a 15 no game.">
       <div class="side"><span>Time A</span><span class="set won">6</span><span class="set current">2</span><b>30</b></div>
       <div class="side"><span>Time B</span><span class="set">4</span><span class="set current">3</span><b>15</b></div>
@@ -121,7 +132,24 @@
       <li><strong>Quadrado com contorno:</strong> set vencido.</li>
     </ul>
     <p>No exemplo, o Time A ganhou o primeiro set por 6 a 4, perde o segundo por 3 a 2 e está na frente no game, 30 a 15.</p>
-    <p>Quando o jogo acaba, o número grande mostra os sets de cada time, ou os games no formato de 1 set.</p>
+    <p>Quando o jogo acaba, o número grande mostra os sets de cada time, ou os games nos formatos de 4 games e de 1 set.</p>
+
+    <h2 id="volei">Vôlei</h2>
+    <ul>
+      <li>Ganha o set quem chegar à pontuação escolhida em Configurar (10, 12, 15 ou 25) com 2 de diferença. Em um set até 12, 12 a 10 encerra e 12 a 11 continua.</li>
+      <li>Não há limite de sets: o placar vai somando até você salvar o resultado ou zerar.</li>
+      <li>Cada set ganho vale uma vitória. O quadradinho mostra o total de vitórias da equipe contra todos os adversários: as já salvas mais as do jogo atual. Para recomeçar do zero, use “Apagar resultados” no botão do troféu.</li>
+      <li>Dá para mudar a pontuação entre um set e outro. Os sets já terminados não mudam.</li>
+    </ul>
+
+    <h2 id="resultados">Times e resultados</h2>
+    <ul>
+      <li>Adicione quantos times quiser em Configurar.</li>
+      <li>No botão do troféu, escolha quem está em quadra e salve o resultado quando o jogo acabar. O placar volta a zero.</li>
+      <li>Ao trocar um time com o jogo em andamento, o placar oferece salvar o resultado antes.</li>
+      <li>A classificação é separada por tipo de placar. A ordem é: vitórias, saldo e menos derrotas.</li>
+      <li>Tudo fica salvo só neste aparelho. Limpar os dados do navegador apaga os resultados.</li>
+    </ul>
   </main>
 </body>
 </html>

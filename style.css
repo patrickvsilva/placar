@@ -137,22 +137,22 @@ body {
   50% { transform: scale(0.88); }
 }
 
-/* Beach tennis */
+/* Vôlei e beach tennis */
 
 .status,
 .sets {
   display: none;
 }
 
-.beach .team {
+.detailed .team {
   gap: 0.35rem;
 }
 
-.beach .score {
+.detailed .score {
   font-size: min(40vw, 20vh);
 }
 
-.beach .status {
+.detailed .status {
   display: block;
   min-height: 1.2em;
   font-size: clamp(0.9rem, 4vmin, 1.75rem);
@@ -160,7 +160,7 @@ body {
   line-height: 1.2;
 }
 
-.beach .sets {
+.detailed .sets {
   display: flex;
   gap: 0.4rem;
 }
@@ -187,7 +187,7 @@ body {
 }
 
 @media (orientation: landscape) {
-  .beach .score {
+  .detailed .score {
     font-size: min(24vw, 42vh);
   }
 }
@@ -326,13 +326,23 @@ dialog h2 {
 }
 
 .team-config {
-  border: 0;
-  padding: 0;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
-.team-config input {
-  width: 100%;
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.team-row .swatch {
+  flex: none;
+  width: 2.5rem;
+}
+
+.team-row input {
+  flex: 1;
+  min-width: 0;
   padding: 0.7rem 0.8rem;
   border: 1px solid #3a3a3c;
   border-radius: 0.6rem;
@@ -341,6 +351,29 @@ dialog h2 {
   font-size: 1rem;
   -webkit-user-select: text;
   user-select: text;
+}
+
+.remove {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: #a1a1a6;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #64b5ff;
+  font: inherit;
+  cursor: pointer;
 }
 
 .palette {
@@ -361,6 +394,10 @@ dialog h2 {
 .swatch[aria-checked="true"] {
   border-color: #fff;
   box-shadow: inset 0 0 0 2px #1c1c1e;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .hint {
@@ -422,4 +459,108 @@ dialog h2 {
   padding: 0.6rem;
   background: transparent;
   color: #64b5ff;
+}
+
+/* Resultados */
+
+#court {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#court select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid #3a3a3c;
+  border-radius: 0.6rem;
+  background: #2c2c2e;
+  color: #fff;
+  font-size: 1rem;
+}
+
+#current-result {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.note {
+  margin: 0.5rem 0;
+  color: #a1a1a6;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.done:disabled {
+  background: #3a3a3c;
+  color: #a1a1a6;
+}
+
+#saved-results h2 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+#standings {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#standings th,
+#standings td {
+  padding: 0.45rem 0.3rem;
+  border-bottom: 1px solid #3a3a3c;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#standings th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#standings thead th {
+  color: #a1a1a6;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+#standings abbr {
+  text-decoration: none;
+}
+
+#history {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+#history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #3a3a3c;
+}
+
+#history small {
+  display: block;
+  color: #a1a1a6;
+}
+
+.close {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #2c2c2e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
 }

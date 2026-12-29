@@ -41,6 +41,9 @@
       <button type="button" id="btn-reset" aria-label="Zerar placar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
+      <button type="button" id="btn-results" aria-label="Times em quadra e resultados">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v5M8 20h8"/></svg>
+      </button>
       <button type="button" id="btn-swap" aria-label="Trocar lados">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h18M17 20l4-4-4-4M21 16H3"/></svg>
       </button>
@@ -52,30 +55,34 @@
       <h2>Placar</h2>
       <fieldset class="options" aria-label="Tipo de placar">
         <label><input type="radio" name="mode" value="simple"><span>Simples</span></label>
+        <label><input type="radio" name="mode" value="volley"><span>Vôlei</span></label>
         <label><input type="radio" name="mode" value="beach"><span>Beach tennis</span></label>
       </fieldset>
+      <div id="volley-config" hidden>
+        <p class="label" id="target-label">Pontos por set (2 de diferença)</p>
+        <fieldset class="options" aria-labelledby="target-label">
+          <label><input type="radio" name="target" value="10"><span>10</span></label>
+          <label><input type="radio" name="target" value="12"><span>12</span></label>
+          <label><input type="radio" name="target" value="15"><span>15</span></label>
+          <label><input type="radio" name="target" value="25"><span>25</span></label>
+        </fieldset>
+      </div>
       <div id="beach-config" hidden>
         <fieldset class="options" aria-label="Formato do jogo">
+          <label><input type="radio" name="format" value="games4"><span>4 games<small>vence quem ganhar 3</small></span></label>
           <label><input type="radio" name="format" value="set1"><span>1 set<small>até 6 games</small></span></label>
           <label><input type="radio" name="format" value="best3"><span>3 sets<small>vence quem ganhar 2</small></span></label>
-          <label><input type="radio" name="format" value="best4"><span>4 sets<small>vence quem ganhar 3</small></span></label>
         </fieldset>
-        <a class="rules-link" href="./regras.html">Como funciona a contagem</a>
         <p class="label" id="server-label">Quem começa sacando</p>
         <fieldset class="options" aria-labelledby="server-label">
           <label><input type="radio" name="server" value="0"><span></span></label>
           <label><input type="radio" name="server" value="1"><span></span></label>
         </fieldset>
       </div>
+      <a class="rules-link" id="rules-link" href="./regras.html" hidden>Como funciona a contagem</a>
       <h2>Times</h2>
-      <fieldset class="team-config" data-team="0">
-        <input type="text" name="name" maxlength="16" placeholder="Nome do time" autocomplete="off">
-        <div class="palette" role="radiogroup" aria-label="Cor"></div>
-      </fieldset>
-      <fieldset class="team-config" data-team="1">
-        <input type="text" name="name" maxlength="16" placeholder="Nome do time" autocomplete="off">
-        <div class="palette" role="radiogroup" aria-label="Cor"></div>
-      </fieldset>
+      <div id="team-list"></div>
+      <button type="button" class="link" id="btn-add-team">+ Adicionar time</button>
       <p class="hint" id="hint"></p>
       <button type="submit" class="done">Pronto</button>
     </form>
@@ -85,10 +92,48 @@
     <h2 id="decider-title"></h2>
     <p>Como vai ser o desempate?</p>
     <button type="button" class="choice" value="super">Super tie-break<small>até 10 pontos</small></button>
-    <button type="button" class="choice" value="set">Set normal<small>até 6 games</small></button>
+    <button type="button" class="choice" value="normal"><span id="decider-normal"></span><small id="decider-normal-hint"></small></button>
     <button type="button" class="undo" value="undo">Desfazer último ponto</button>
   </dialog>
 
+  <dialog id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Resultados · <span id="results-mode"></span></h2>
+    <p class="label">Em quadra</p>
+    <div id="court">
+      <select aria-label="Primeiro time"></select>
+      <span aria-hidden="true">×</span>
+      <select aria-label="Segundo time"></select>
+    </div>
+    <p class="note" id="court-hint">Para jogar com mais times, adicione em Configurar.</p>
+    <p id="current-result"></p>
+    <p class="note" id="unfinished-set">O set em andamento não entra no resultado.</p>
+    <button type="button" class="done" id="btn-save-result">Salvar resultado</button>
+
+    <p class="note" id="no-results">Nenhum resultado salvo.</p>
+    <div id="saved-results">
+      <h2>Classificação</h2>
+      <table id="standings">
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col"><abbr title="Jogos">J</abbr></th>
+            <th scope="col"><abbr title="Vitórias">V</abbr></th>
+            <th scope="col" id="standings-draws"><abbr title="Empates">E</abbr></th>
+            <th scope="col"><abbr title="Derrotas">D</abbr></th>
+            <th scope="col" id="standings-points">Pontos</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h2>Jogos</h2>
+      <ul id="history"></ul>
+      <button type="button" class="link" id="btn-clear-results">Apagar resultados</button>
+    </div>
+    <form method="dialog"><button type="submit" class="close">Fechar</button></form>
+  </dialog>
+
+  <script src="./results.js"></script>
+  <script src="./volleyball.js"></script>
   <script src="./beach-tennis.js"></script>
   <script src="./app.js"></script>
 </body>

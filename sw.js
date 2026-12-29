@@ -1,11 +1,13 @@
 // Mude a versão se a lista de arquivos mudar.
-const CACHE = 'placar-v2';
+const CACHE = 'placar-v3';
 
 const ASSETS = [
   './',
   './index.html',
   './regras.html',
   './style.css',
+  './results.js',
+  './volleyball.js',
   './beach-tennis.js',
   './app.js',
   './manifest.webmanifest',
