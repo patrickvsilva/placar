@@ -16,7 +16,8 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  const requests = ASSETS.map((url) => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
   self.skipWaiting();
 });
 
@@ -31,10 +32,12 @@ self.addEventListener('activate', (event) => {
 });
 
 // Rede primeiro (sempre a versão mais nova), cache como reserva para uso offline.
+// 'no-cache' confere cada arquivo com o servidor. Sem isso, o cache HTTP do GitHub Pages
+// (10 min) pode misturar arquivos de versões diferentes logo após uma publicação.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response.ok && new URL(event.request.url).origin === self.location.origin) {
           const copy = response.clone();

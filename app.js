@@ -480,6 +480,7 @@ function createButton(className, text, label) {
 
 function renderTeams() {
   teamList.replaceChildren(...state.teams.map(renderTeamConfig));
+  document.getElementById('teams-hint').hidden = state.teams.length <= 2;
 }
 
 function renderTeamConfig(team) {
@@ -558,7 +559,10 @@ document.getElementById('btn-add-team').addEventListener('click', () => {
   state.teams.push({ id, name: defaultName(id), color });
   save();
   renderTeams();
-  teamList.lastElementChild.scrollIntoView({ block: 'nearest' });
+  // Já deixa o nome selecionado para trocar.
+  const input = teamList.lastElementChild.querySelector('input');
+  input.focus();
+  input.select();
 });
 
 // --- Resultados ---
