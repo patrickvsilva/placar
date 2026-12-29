@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Contagem do beach tennis · Placar</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      background: #111;
+      color: #f2f2f2;
+      font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+        max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    }
+    a { color: #64b5ff; }
+    .back { display: inline-block; padding: 0.5rem 0; }
+    h1 { margin: 1rem 0 0.5rem; font-size: 1.9rem; line-height: 1.15; text-wrap: balance; }
+    h2 { margin: 2.5rem 0 0.5rem; font-size: 1.35rem; }
+    p + p, p + ul, ul + p { margin-top: 0.75rem; }
+    ul { padding-left: 1.25rem; }
+    li + li { margin-top: 0.35rem; }
+
+    .points { display: flex; gap: 0.4rem; margin: 1rem 0; padding: 0; list-style: none; }
+    .points li {
+      flex: 1;
+      margin: 0;
+      padding: 0.6rem 0;
+      border-radius: 0.5rem;
+      background: #2c2c2e;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .points li:last-child { background: #1565c0; font-size: 1.1rem; line-height: 2.1rem; }
+
+    .table { margin: 1rem 0; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid #3a3a3c; text-align: left; vertical-align: top; }
+    thead th { color: #a1a1a6; font-size: 0.9rem; font-weight: 400; }
+    tbody th { white-space: nowrap; }
+
+    .example { margin: 1rem 0; border-radius: 0.75rem; overflow: hidden; }
+    .side { display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 0.9rem; font-weight: 700; }
+    .side:first-child { background: #1565c0; --bg: #1565c0; }
+    .side:last-child { background: #c62828; --bg: #c62828; }
+    .side span:first-child { flex: 1; }
+    .side b { min-width: 2.6rem; font-size: 1.6rem; line-height: 1; text-align: right; }
+    .set { min-width: 2rem; border: 2px solid transparent; border-radius: 0.35rem; text-align: center; }
+    .won { border-color: #fff; }
+    .current { background: #fff; color: var(--bg); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Voltar ao placar</a>
+    <h1>Como funciona a contagem do beach tennis</h1>
+    <p>Pontos formam games, games formam sets e sets decidem o jogo. Você só marca quem fez cada ponto; o placar fecha o resto sozinho.</p>
+
+    <h2>Game</h2>
+    <ol class="points" aria-label="Sequência de pontos de um game">
+      <li>0</li><li>15</li><li>30</li><li>40</li><li>Game</li>
+    </ol>
+    <p>Não há vantagem. Em 40 a 40, o próximo ponto decide o game, e a tela mostra “Ponto decisivo”.</p>
+
+    <h2>Set</h2>
+    <p>Ganha o set quem chegar a 6 games com 2 de diferença.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Games</th><th scope="col">O que acontece</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6 a 4</th><td>Set encerrado.</td></tr>
+          <tr><th scope="row">6 a 5</th><td>Continua: falta 1 game de diferença.</td></tr>
+          <tr><th scope="row">7 a 5</th><td>Set encerrado.</td></tr>
+          <tr><th scope="row">6 a 6</th><td>Tie-break. Quem ganhar fecha o set em 7 a 6.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Tie-break</h2>
+    <p>Os pontos são contados de 1 em 1. Ganha quem chegar a 7 com 2 de diferença: 7 a 5 encerra, 7 a 6 continua até 8 a 6, 9 a 7 e assim por diante.</p>
+    <p>O <strong>super tie-break</strong> é igual, mas vai até 10. Ele pode ser usado no lugar do set de desempate.</p>
+
+    <h2>Formatos de jogo</h2>
+    <p>Escolha o formato em Configurar.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Formato</th><th scope="col">Quem vence</th><th scope="col">Desempate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 set</th><td>Quem ganhar o set</td><td>Não há</td></tr>
+          <tr><th scope="row">3 sets</th><td>Quem ganhar 2 sets</td><td>Em 1 a 1, vocês escolhem</td></tr>
+          <tr><th scope="row">4 sets</th><td>Quem ganhar 3 sets</td><td>Em 2 a 2, vocês escolhem</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Quando os sets empatam, o placar pergunta como será o desempate: <strong>super tie-break</strong>, até 10 pontos, ou <strong>set normal</strong>, até 6 games. Para trocar a escolha antes do primeiro ponto do desempate, arraste para baixo.</p>
+
+    <h2>Saque</h2>
+    <ul>
+      <li>O time que saca muda a cada game. A bolinha ao lado do nome mostra de quem é a vez.</li>
+      <li>No tie-break e no super tie-break, quem começa saca 1 ponto. Depois, cada time saca 2 seguidos.</li>
+      <li>Depois de um tie-break, começa sacando o time que recebeu o primeiro ponto dele.</li>
+    </ul>
+
+    <h2>Como ler o placar</h2>
+    <div class="example" role="img" aria-label="Exemplo: o Time A ganhou o primeiro set por 6 a 4, perde o segundo por 2 a 3 e está com 30 a 15 no game.">
+      <div class="side"><span>Time A</span><span class="set won">6</span><span class="set current">2</span><b>30</b></div>
+      <div class="side"><span>Time B</span><span class="set">4</span><span class="set current">3</span><b>15</b></div>
+    </div>
+    <ul>
+      <li><strong>Número grande:</strong> pontos do game ou do tie-break.</li>
+      <li><strong>Quadrado preenchido:</strong> games do set atual.</li>
+      <li><strong>Quadrado com contorno:</strong> set vencido.</li>
+    </ul>
+    <p>No exemplo, o Time A ganhou o primeiro set por 6 a 4, perde o segundo por 3 a 2 e está na frente no game, 30 a 15.</p>
+    <p>Quando o jogo acaba, o número grande mostra os sets de cada time, ou os games no formato de 1 set.</p>
+  </main>
+</body>
+</html>

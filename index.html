@@ -16,12 +16,22 @@
 <body>
   <main id="board">
     <section class="team" data-team="0">
-      <div class="name"></div>
+      <div class="name">
+        <svg class="serve" viewBox="0 0 24 24" role="img" aria-label="Saque"><circle cx="12" cy="12" r="10"/><path d="M5 5a9 9 0 0 1 0 14M19 5a9 9 0 0 0 0 14"/></svg>
+        <span class="name-text"></span>
+      </div>
+      <div class="status"></div>
       <div class="score">0</div>
+      <div class="sets"></div>
     </section>
     <section class="team" data-team="1">
-      <div class="name"></div>
+      <div class="name">
+        <svg class="serve" viewBox="0 0 24 24" role="img" aria-label="Saque"><circle cx="12" cy="12" r="10"/><path d="M5 5a9 9 0 0 1 0 14M19 5a9 9 0 0 0 0 14"/></svg>
+        <span class="name-text"></span>
+      </div>
+      <div class="status"></div>
       <div class="score">0</div>
+      <div class="sets"></div>
     </section>
 
     <nav class="controls">
@@ -39,6 +49,24 @@
 
   <dialog id="settings">
     <form method="dialog">
+      <h2>Placar</h2>
+      <fieldset class="options" aria-label="Tipo de placar">
+        <label><input type="radio" name="mode" value="simple"><span>Simples</span></label>
+        <label><input type="radio" name="mode" value="beach"><span>Beach tennis</span></label>
+      </fieldset>
+      <div id="beach-config" hidden>
+        <fieldset class="options" aria-label="Formato do jogo">
+          <label><input type="radio" name="format" value="set1"><span>1 set<small>até 6 games</small></span></label>
+          <label><input type="radio" name="format" value="best3"><span>3 sets<small>vence quem ganhar 2</small></span></label>
+          <label><input type="radio" name="format" value="best4"><span>4 sets<small>vence quem ganhar 3</small></span></label>
+        </fieldset>
+        <a class="rules-link" href="./regras.html">Como funciona a contagem</a>
+        <p class="label" id="server-label">Quem começa sacando</p>
+        <fieldset class="options" aria-labelledby="server-label">
+          <label><input type="radio" name="server" value="0"><span></span></label>
+          <label><input type="radio" name="server" value="1"><span></span></label>
+        </fieldset>
+      </div>
       <h2>Times</h2>
       <fieldset class="team-config" data-team="0">
         <input type="text" name="name" maxlength="16" placeholder="Nome do time" autocomplete="off">
@@ -48,11 +76,20 @@
         <input type="text" name="name" maxlength="16" placeholder="Nome do time" autocomplete="off">
         <div class="palette" role="radiogroup" aria-label="Cor"></div>
       </fieldset>
-      <p class="hint">Toque ou arraste para cima para somar · arraste para baixo para tirar 1 · segure para ir tirando</p>
+      <p class="hint" id="hint"></p>
       <button type="submit" class="done">Pronto</button>
     </form>
   </dialog>
 
+  <dialog id="decider" aria-labelledby="decider-title">
+    <h2 id="decider-title"></h2>
+    <p>Como vai ser o desempate?</p>
+    <button type="button" class="choice" value="super">Super tie-break<small>até 10 pontos</small></button>
+    <button type="button" class="choice" value="set">Set normal<small>até 6 games</small></button>
+    <button type="button" class="undo" value="undo">Desfazer último ponto</button>
+  </dialog>
+
+  <script src="./beach-tennis.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

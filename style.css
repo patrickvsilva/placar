@@ -70,12 +70,32 @@ body {
   font-size: clamp(1.25rem, 6vmin, 3rem);
   font-weight: 600;
   letter-spacing: 0.02em;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
   max-width: 100%;
+  opacity: 0.9;
+}
+
+.name-text {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0.9;
+}
+
+.serve {
+  display: none;
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  fill: var(--fg, #fff);
+  stroke: var(--bg, #333);
+  stroke-width: 2;
+}
+
+.serving .serve {
+  display: block;
 }
 
 .score {
@@ -115,6 +135,61 @@ body {
 
 @keyframes drop {
   50% { transform: scale(0.88); }
+}
+
+/* Beach tennis */
+
+.status,
+.sets {
+  display: none;
+}
+
+.beach .team {
+  gap: 0.35rem;
+}
+
+.beach .score {
+  font-size: min(40vw, 20vh);
+}
+
+.beach .status {
+  display: block;
+  min-height: 1.2em;
+  font-size: clamp(0.9rem, 4vmin, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.beach .sets {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.set {
+  min-width: 1.6em;
+  padding: 0.1em 0.3em;
+  border: 2px solid transparent;
+  border-radius: 0.25em;
+  font-size: clamp(1.4rem, 8vmin, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.set.won {
+  border-color: currentColor;
+}
+
+.set.current {
+  background: var(--fg, #fff);
+  color: var(--bg, #333);
+}
+
+@media (orientation: landscape) {
+  .beach .score {
+    font-size: min(24vw, 42vh);
+  }
 }
 
 .controls {
@@ -189,6 +264,67 @@ dialog h2 {
   margin-bottom: 1rem;
 }
 
+.options {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #2c2c2e;
+}
+
+.rules-link {
+  display: block;
+  margin: -0.5rem 0 1.25rem;
+  padding: 0.4rem 0;
+  color: #64b5ff;
+  text-align: center;
+}
+
+.label {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: #a1a1a6;
+}
+
+.options label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  cursor: pointer;
+}
+
+.options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.options span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.6rem 0.4rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.options small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.options input:checked + span {
+  background: #636366;
+}
+
+.options input:focus-visible + span {
+  outline: 2px solid #0a84ff;
+}
+
 .team-config {
   border: 0;
   padding: 0;
@@ -244,4 +380,46 @@ dialog h2 {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Desempate */
+
+#decider {
+  text-align: center;
+}
+
+#decider h2 {
+  margin-bottom: 0.25rem;
+}
+
+.choice,
+.undo {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.choice {
+  padding: 0.8rem;
+  background: #48484a;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.choice small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.undo {
+  padding: 0.6rem;
+  background: transparent;
+  color: #64b5ff;
 }
